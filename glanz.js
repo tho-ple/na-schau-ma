@@ -21,7 +21,7 @@ if (g) {
 let NAMEN = {}; export const namen = n => { NAMEN = n; }, name = id => NAMEN[id] || "";
 async function beschriften(m, t) {
   const c = document.createElement("canvas"), s = c.getContext("2d"); c.width = B; c.height = H; s.drawImage(m, 0, 0, B, H); s.fillStyle = "#f00"; s.fillRect(0, H * .9, B, H * .1);
-  await document.fonts.load("76px Titel", t).catch(() => {}); s.fillStyle = "#0f0"; s.textAlign = "center"; s.textBaseline = "alphabetic"; s.font = "76px Titel, serif"; s.fillText(t, B / 2, H * .962, B * .88); return c;
+  await document.fonts.load("84px Titel", t).catch(() => {}); s.fillStyle = "#0f0"; s.textAlign = "center"; s.textBaseline = "alphabetic"; s.font = "84px Titel, sans-serif"; s.fillText(t, B / 2, H * .962, B * .88); return c;
 }
 export function lade(id) {
   if (!bilder.has(id)) bilder.set(id, new Promise((ok, nein) => { const m = new Image(); m.onerror = () => { bilder.delete(id); nein(new Error("Bild fehlt")); }; m.onload = async () => {

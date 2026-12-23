@@ -56,7 +56,7 @@ function ergebnis(l) {
 }
 async function teilen(l, b, info) {
   b.disabled = true; info.textContent = "Das Bild wird gemacht …"; try {
-    const c = e("canvas", { width: 1080, height: 1350 }), s = c.getContext("2d"), drei = l.karten.length === 3; await document.fonts.load("90px Titel"); await document.fonts.load("40px Text");
+    const c = e("canvas", { width: 1080, height: 1350 }), s = c.getContext("2d"), drei = l.karten.length === 3; await Promise.allSettled([document.fonts.load("90px Titel"), document.fonts.load("40px Text")]);
     s.fillStyle = "#7d1220"; s.fillRect(0, 0, 1080, 1350); s.fillStyle = "#f4ead6"; s.textAlign = "center"; s.font = "104px Titel"; s.fillText(drei ? `Mein ${jahr(l.zeit)} in drei Karten` : "Meine Karte des Tages", 540, 200, 1000);
     const w = drei ? 310 : 520, h = w * 86 / 59, x0 = drei ? 45 : 280, y0 = drei ? 430 : 290;
     for (const [i, id] of l.karten.entries()) { const x = x0 + i * 340; if (drei) { s.font = "54px Titel"; s.fillText(PLATZ[i], x + w / 2, y0 - 40, w); } s.shadowColor = "#0008"; s.shadowBlur = 24; s.shadowOffsetY = 10; s.drawImage(await karte(id, "", 640), x, y0, w, h); s.shadowColor = "transparent"; }
