@@ -1,5 +1,5 @@
-import { karte, finger, kippen, lade, namen } from "./glanz.js?v=261223182834";
-const $ = s => document.querySelector(s), main = $("#main"), KARTEN = await (await fetch("karten.json?v=261223182834")).json(), VON = Object.fromEntries(KARTEN.map(k => [k.id, k]));
+import { karte, finger, kippen, lade, namen } from "./glanz.js?v=261223183837";
+const $ = s => document.querySelector(s), main = $("#main"), KARTEN = await (await fetch("karten.json?v=261223183837")).json(), VON = Object.fromEntries(KARTEN.map(k => [k.id, k]));
 namen(Object.fromEntries(KARTEN.map(k => [k.id, k.name])));
 const SERVER = false; // true nur, wenn server.js dahinter laeuft (KI-Chat und Zaehler)
 const PLATZ = ["Loslassen", "Mitnehmen", "Ausprobieren"], stand = SERVER ? await fetch("api/stand").then(r => r.json()).catch(() => ({ ki: false })) : { ki: false };
@@ -12,6 +12,7 @@ const mische = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const
 // Bis Juni gilt das laufende Jahr, ab Juli schon das kommende. Alte Legungen behalten so ihr Jahr. In karten.json steht 2027 als Platzhalter.
 const jahr = zeit => { const d = new Date(zeit ?? Date.now()); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); }, text = (k, i, zeit) => k.texte[i].replaceAll("2027", jahr(zeit));
 let lauf = 0; function zeig(ansicht, titel, ...k) { lauf++; document.body.dataset.ansicht = ansicht; document.title = (titel ? titel + " – " : "") + "Na schau ma" + (titel ? "" : " – Silvester-Tarot"); main.replaceChildren(...k); scrollTo(0, 0); main.focus({ preventScroll: true }); return lauf; }
+// Gefuellt ist nur der eine naechste Schritt einer Seite, umrandet (zwei) ist jede andere Moeglichkeit.
 const knopf = (t, tun, zwei) => e("button", { className: "knopf" + (zwei ? " zwei" : ""), textContent: t, onclick: tun }), melder = t => e("p", { "aria-live": "polite", textContent: t || "" });
 
 // Jede Ansicht steht im Browserverlauf, damit auch die Zurueck-Taste des Handys geht. t = Schritte bis zur Startseite.
@@ -47,23 +48,12 @@ async function gross(id) {
   d = e("div", { id: "gross", role: "dialog", "aria-modal": "true", "aria-label": VON[id].name, onclick: ev => { if (ev.target === d) zu(); } }, c, k); finger(c); history.pushState({ ...history.state, t: (history.state?.t || 0) + 1 }, ""); document.body.append(d); addEventListener("keydown", esc); k.focus();
 }
 function ergebnis(l) {
-  const drei = l.karten.length === 3, feld = e("div", { id: "legung", className: drei ? "" : "eins" }), info = melder();
+  const drei = l.karten.length === 3, feld = e("div", { id: "legung", className: drei ? "" : "eins" });
   const wann = l.tag !== heute() ? "Gezogen am " + datum(l.zeit) + "." : drei ? "" : "Sie gilt bis Mitternacht, morgen gibt es eine neue.";
   const n = zeig("ergebnis", drei ? "Drei Karten" : "Karte des Tages", e("h2", { textContent: drei ? "So schaut’s aus" : "Karte des Tages" }), ...(l.frage ? [e("p", { textContent: "„" + l.frage + "“" })] : []), e("p", { textContent: [wann, drei ? "Tipp auf eine Karte, um sie groß zu sehen." : "Tipp sie an, um sie groß zu sehen."].filter(Boolean).join(" ") }), feld);
   l.karten.forEach((id, i) => { const b = e("button", { "aria-label": VON[id].name + ", groß ansehen", onclick: () => gross(id) }, e("span", { className: "ruecken" })); feld.append(e("div", {}, ...(drei ? [e("h3", { textContent: PLATZ[i] })] : []), b)); karte(id, VON[id].name, drei ? 480 : 640).then(c => n === lauf && b.replaceChildren(c)).catch(() => {}); });
   l.karten.forEach((id, i) => { const k = VON[id]; main.append(e("section", { className: "deutung" }, e("h2", { textContent: drei ? `${PLATZ[i]}: ${k.name}` : k.name }), e("p", { className: "spruch", textContent: text(k, drei ? i + 1 : 0, l.zeit) }), ...(drei ? [e("p", {}, e("small", { textContent: text(k, 0, l.zeit) }))] : []))); });
-  main.append(e("div", { className: "reihe" }, ...(stand.ki ? [knopf("Weiterfragen", () => geh("weiterfragen", { l }))] : []), knopf("Bild teilen", ev => teilen(l, ev.currentTarget, info), stand.ki), knopf(drei ? "Neu ziehen" : "Drei Karten ziehen", () => statt("ziehen", { n: 3 }), true), knopf("Zur Startseite", heim, true)), info);
-}
-async function teilen(l, b, info) {
-  b.disabled = true; info.textContent = "Das Bild wird gemacht …"; try {
-    const c = e("canvas", { width: 1080, height: 1350 }), s = c.getContext("2d"), drei = l.karten.length === 3; await Promise.allSettled([document.fonts.load("90px Titel"), document.fonts.load("40px Text")]);
-    s.fillStyle = "#7d1220"; s.fillRect(0, 0, 1080, 1350); s.fillStyle = "#f4ead6"; s.textAlign = "center"; s.font = "104px Titel"; s.fillText(drei ? `Mein ${jahr(l.zeit)} in drei Karten` : "Meine Karte des Tages", 540, 200, 1000);
-    const w = drei ? 310 : 520, h = w * 86 / 59, x0 = drei ? 45 : 280, y0 = drei ? 430 : 290;
-    for (const [i, id] of l.karten.entries()) { const x = x0 + i * 340; if (drei) { s.font = "54px Titel"; s.fillText(PLATZ[i], x + w / 2, y0 - 40, w); } s.shadowColor = "#0008"; s.shadowBlur = 24; s.shadowOffsetY = 10; s.drawImage(await karte(id, "", 640), x, y0, w, h); s.shadowColor = "transparent"; }
-    s.font = "44px Text"; s.fillText("Na schau ma · " + (location.host + location.pathname).replace(/\/$/, ""), 540, 1250, 1000);
-    const f = new File([await new Promise(r => c.toBlob(r, "image/png"))], "na-schau-ma.png", { type: "image/png" }); zaehle("teilen");
-    if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f] }); info.textContent = ""; } else { const a = e("a", { href: URL.createObjectURL(f), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); info.textContent = "Das Bild liegt in deinen Downloads."; }
-  } catch (x) { if (x.name === "AbortError") info.textContent = ""; else { console.error(x); info.textContent = "Das Bild wollte nicht. Probier’s noch einmal."; } } b.disabled = false;
+  main.append(e("div", { className: "reihe" }, ...(stand.ki ? [knopf("Weiterfragen", () => geh("weiterfragen", { l }))] : []), knopf(drei ? "Neu ziehen" : "Drei Karten ziehen", () => statt("ziehen", { n: 3 }), stand.ki), knopf("Zur Startseite", heim, true)));
 }
 function weiterfragen(l) { zeig("weiterfragen", "Weiterfragen", e("h2", { textContent: "Weiterfragen" }), ...chat(l), knopf("Zurück zu den Karten", () => history.back(), true)); }
 function chat(l) {

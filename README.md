@@ -24,9 +24,9 @@ It is plain HTML, CSS and JavaScript. No framework, no build step, no account, n
 6. **A small playtest.** People missed a way back and stumbled over a link that didn't work. The app was then reworked
    along Nielsen's usability heuristics:
    - a way back to the start on every page, and the phone's back button works
-   - "Card 1 of 3" while drawing, and a message after sharing
+   - "Card 1 of 3" while drawing
    - reshuffling, and a question before anything is deleted
-   - buttons that say what they do
+   - buttons that say what they do; filled means the one next step, outlined means an alternative
 7. **Two fonts.** Four pairs were compared inside the real app. Federo for headings and card names, Alegreya Sans for
    the rest.
 8. **A blank page, and what it taught.** After an update, a browser combined a cached old file with a new one, and
@@ -46,7 +46,7 @@ Always publish with the script. Without a new version stamp, browsers can mix ol
 
 | File | What it does |
 |---|---|
-| `app.js` | all pages, the browser history and the sharing picture |
+| `app.js` | all pages and the browser history |
 | `glanz.js` | draws the cards and the gold |
 | `karten.json` | names and texts of the 22 cards |
 | `karten/` | card images: red = black, green = cream, blue = metal |
