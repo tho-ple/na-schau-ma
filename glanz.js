@@ -17,9 +17,15 @@ if (g) {
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); const a = g.getAttribLocation(P, "a"); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
   const f = q => q.map(x => x / 255); g.uniform3fv(U.haupt, f(FARBE.haupt)); g.uniform3fv(U.creme, f(FARBE.creme)); g.uniform3fv(U.metal, f(FARBE.metall));
 }
+// Kartenname in der Titelschrift der App; Gruen ist im Bild der Anteil Creme, Rot der Anteil Schwarz.
+let NAMEN = {}; export const namen = n => { NAMEN = n; }, name = id => NAMEN[id] || "";
+async function beschriften(m, t) {
+  const c = document.createElement("canvas"), s = c.getContext("2d"); c.width = B; c.height = H; s.drawImage(m, 0, 0, B, H); s.fillStyle = "#f00"; s.fillRect(0, H * .9, B, H * .1);
+  await document.fonts.load("76px Titel", t).catch(() => {}); s.fillStyle = "#0f0"; s.textAlign = "center"; s.textBaseline = "alphabetic"; s.font = "76px Titel, serif"; s.fillText(t, B / 2, H * .962, B * .88); return c;
+}
 export function lade(id) {
-  if (!bilder.has(id)) bilder.set(id, new Promise((ok, nein) => { const m = new Image(); m.onerror = () => { bilder.delete(id); nein(new Error("Bild fehlt")); }; m.onload = () => {
-    const o = { m }; if (g) { o.t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, o.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, m); for (const x of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, x, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g2 ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); if (g2) g.generateMipmap(g.TEXTURE_2D); }
+  if (!bilder.has(id)) bilder.set(id, new Promise((ok, nein) => { const m = new Image(); m.onerror = () => { bilder.delete(id); nein(new Error("Bild fehlt")); }; m.onload = async () => {
+    const o = { m: await beschriften(m, name(id)) }; if (g) { o.t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, o.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, o.m); for (const x of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, x, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g2 ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); if (g2) g.generateMipmap(g.TEXTURE_2D); }
     ok(o); }; m.src = `karten/${id}.png`; }));
   return bilder.get(id);
 }
