@@ -1,7 +1,7 @@
 @font-face{font-family:Titel;src:url(schrift/grenze-gotisch-latin-600-normal.woff2);font-display:swap}@font-face{font-family:Text;src:url(schrift/alegreya-latin-400-normal.woff2);font-display:swap}@font-face{font-family:Text;font-weight:700;src:url(schrift/alegreya-latin-700-normal.woff2);font-display:swap}
 :root{color-scheme:dark;--rot:#7d1220;--tief:#5a0b16;--creme:#f4ead6;--gold:#e6b04a;--schwarz:#100e0d}
 *{box-sizing:border-box;min-width:0}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--rot);color:var(--creme);font:18px/1.5 Text,Georgia,serif;overflow-x:clip}
-button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}main:focus-visible{outline:0}
 header{display:flex;justify-content:space-between;align-items:center;padding:8px 18px}#heim{font:600 26px/1 Titel,serif;min-height:44px}.start #heim{visibility:hidden}#journal{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 main{flex:1;outline:0;width:100%;max-width:1040px;margin:auto;padding:8px 18px 36px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 h1{font:600 clamp(44px,11vw,76px)/.95 Titel,serif;margin:18px 0 10px;text-wrap:balance}h2{font:600 34px/1.05 Titel,serif;margin:0 0 6px}p{margin:0 0 14px;max-width:34em;text-wrap:pretty}
