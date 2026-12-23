@@ -8,11 +8,13 @@ const lies = () => { try { return JSON.parse(localStorage.legungen || "[]"); } c
 const datum = d => new Date(d).toLocaleDateString("de-AT", { day: "numeric", month: "long", year: "numeric" }), heute = () => new Date().toLocaleDateString("sv-SE");
 const zufall = n => { const g = 2 ** 32 - 2 ** 32 % n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= g); return a[0] % n; };
 const mische = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = zufall(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Bis Juni gilt das laufende Jahr, ab Juli schon das kommende. Alte Legungen behalten so ihr Jahr. In karten.json steht 2027 als Platzhalter.
+const jahr = zeit => { const d = new Date(zeit ?? Date.now()); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); }, text = (k, i, zeit) => k.texte[i].replaceAll("2027", jahr(zeit));
 let lauf = 0; function zeig(...k) { lauf++; document.body.classList.remove("start"); main.className = ""; main.replaceChildren(...k); scrollTo(0, 0); main.focus({ preventScroll: true }); return lauf; }
 const knopf = (t, tun, zwei) => e("button", { className: "knopf" + (zwei ? " zwei" : ""), textContent: t, onclick: tun });
 
 async function start() {
-  const held = e("div", { id: "held" }), n = zeig(held, e("h1", { textContent: "Na schau ma" }), e("p", { textContent: "Was darf im alten Jahr bleiben, was kommt mit, was wartet 2027? Drei Tarotkarten wissen mehr. Gratis und ohne Anmeldung." }),
+  const held = e("div", { id: "held" }), n = zeig(held, e("h1", { textContent: "Na schau ma" }), e("h2", { textContent: `Silvester-Tarot für ${jahr()}` }), e("p", { textContent: "Zieh drei Karten: Was darf im alten Jahr bleiben, was nimmst du mit, was wartet im neuen? Gratis und ohne Anmeldung." }),
     e("div", { className: "reihe" }, knopf("Drei Karten ziehen", () => ziehen(3)), knopf("Karte des Tages", tageskarte, true)));
   document.body.classList.add("start");
   for (const id of ["18_Moon", "17_Star", "19_Sun"]) { const d = e("div"); held.append(d); karte(id, VON[id].name).then(c => n === lauf && d.append(c)).catch(() => {}); }
@@ -36,13 +38,13 @@ async function gross(id) {
 async function ergebnis(l) {
   const drei = l.karten.length === 3, feld = e("div", { id: "legung", className: drei ? "" : "eins" }), n = zeig(e("h2", { textContent: drei ? "So schaut’s aus" : "Karte des Tages" }), ...(l.frage ? [e("p", { textContent: "„" + l.frage + "“" })] : []), feld);
   l.karten.forEach((id, i) => { const b = e("button", { "aria-label": VON[id].name + ", groß ansehen", onclick: () => gross(id) }, e("span", { className: "ruecken" })); feld.append(e("div", {}, ...(drei ? [e("h3", { textContent: PLATZ[i] })] : []), b)); karte(id, VON[id].name, drei ? 480 : 640).then(c => n === lauf && b.replaceChildren(c)).catch(() => {}); });
-  l.karten.forEach((id, i) => { const k = VON[id]; main.append(e("section", { className: "deutung" }, e("h2", { textContent: drei ? `${PLATZ[i]}: ${k.name}` : k.name }), e("p", { className: "spruch", textContent: k.texte[drei ? i + 1 : 0] }), ...(drei ? [e("p", {}, e("small", { textContent: k.texte[0] }))] : []))); });
+  l.karten.forEach((id, i) => { const k = VON[id]; main.append(e("section", { className: "deutung" }, e("h2", { textContent: drei ? `${PLATZ[i]}: ${k.name}` : k.name }), e("p", { className: "spruch", textContent: text(k, drei ? i + 1 : 0, l.zeit) }), ...(drei ? [e("p", {}, e("small", { textContent: text(k, 0, l.zeit) }))] : []))); });
   main.append(e("div", { className: "reihe" }, ...(stand.ki ? [knopf("Weiterfragen", () => weiterfragen(l))] : []), knopf("Bild teilen", ev => teilen(l, ev.currentTarget), stand.ki), knopf("Neu ziehen", () => ziehen(3), true)));
 }
 async function teilen(l, b) {
   b.disabled = true; try {
     const c = e("canvas", { width: 1080, height: 1350 }), s = c.getContext("2d"), drei = l.karten.length === 3; await document.fonts.load("600 90px Titel"); await document.fonts.load("40px Text");
-    s.fillStyle = "#7d1220"; s.fillRect(0, 0, 1080, 1350); s.fillStyle = "#f4ead6"; s.textAlign = "center"; s.font = "600 104px Titel"; s.fillText(drei ? "Mein 2027 in drei Karten" : "Meine Karte des Tages", 540, 200, 1000);
+    s.fillStyle = "#7d1220"; s.fillRect(0, 0, 1080, 1350); s.fillStyle = "#f4ead6"; s.textAlign = "center"; s.font = "600 104px Titel"; s.fillText(drei ? `Mein ${jahr(l.zeit)} in drei Karten` : "Meine Karte des Tages", 540, 200, 1000);
     const w = drei ? 310 : 520, h = w * 86 / 59, x0 = drei ? 45 : 280, y0 = drei ? 430 : 290;
     for (const [i, id] of l.karten.entries()) { const x = x0 + i * 340; if (drei) { s.font = "600 54px Titel"; s.fillText(PLATZ[i], x + w / 2, y0 - 40); } s.shadowColor = "#0008"; s.shadowBlur = 24; s.shadowOffsetY = 10; s.drawImage(await karte(id, "", 640), x, y0, w, h); s.shadowColor = "transparent"; }
     s.font = "44px Text"; s.fillText("Na schau ma · " + (location.host + location.pathname).replace(/\/$/, ""), 540, 1250, 1000);
