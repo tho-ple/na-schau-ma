@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Na schau ma – Silvester-Tarot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#7d1220"><meta name="description" content="Silvester-Tarot fürs neue Jahr: drei Karten, ein Orakel mit Schmäh. Gratis und ohne Anmeldung.">
-<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="stil.css"></head><body>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="stil.css?v=261223182547"></head><body>
 <header><button id="heim">‹ Startseite</button><button id="journal">Meine Karten</button></header>
-<main id="main" tabindex="-1"></main>
-<noscript>Na schau ma braucht JavaScript.</noscript><script type="module" src="app.js"></script></body></html>
+<main id="main" tabindex="-1"><p id="laedt">Die Karten werden gemischt …</p></main>
+<script>setTimeout(function(){var p=document.getElementById("laedt");if(!p)return;p.textContent="Das hat nicht geklappt. ";var b=document.createElement("button");b.className="knopf";b.textContent="Neu laden";b.onclick=function(){location.reload()};p.after(b)},8000)</script>
+<noscript>Na schau ma braucht JavaScript.</noscript><script type="module" src="app.js?v=261223182547"></script></body></html>

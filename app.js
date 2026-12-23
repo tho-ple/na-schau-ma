@@ -1,5 +1,5 @@
-import { karte, finger, kippen, lade, namen } from "./glanz.js";
-const $ = s => document.querySelector(s), main = $("#main"), KARTEN = await (await fetch("karten.json")).json(), VON = Object.fromEntries(KARTEN.map(k => [k.id, k]));
+import { karte, finger, kippen, lade, namen } from "./glanz.js?v=261223182547";
+const $ = s => document.querySelector(s), main = $("#main"), KARTEN = await (await fetch("karten.json?v=261223182547")).json(), VON = Object.fromEntries(KARTEN.map(k => [k.id, k]));
 namen(Object.fromEntries(KARTEN.map(k => [k.id, k.name])));
 const SERVER = false; // true nur, wenn server.js dahinter laeuft (KI-Chat und Zaehler)
 const PLATZ = ["Loslassen", "Mitnehmen", "Ausprobieren"], stand = SERVER ? await fetch("api/stand").then(r => r.json()).catch(() => ({ ki: false })) : { ki: false };
