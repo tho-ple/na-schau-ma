@@ -1,0 +1,244 @@
+[
+ {
+  "id": "00_Fool",
+  "name": "Der Narr",
+  "worte": "Aufbruch, Neugier, Leichtsinn",
+  "texte": [
+   "Der Narr führt zu Anfängen und Abwegen. Er findet Menschen, die mit einem Bein schon draußen stehen und den Rest für Kleinkram halten. Wo er auftaucht, wird selten gründlich geplant und oft gelacht.",
+   "Ein Vorhaben, das nur noch aus Vorbereitung bestand, darf im alten Jahr bleiben. Es wird dir nicht fehlen.",
+   "Dein Leichtsinn war besser als sein Ruf. Er bringt dich auch 2027 an Orte, die in keinem Plan standen.",
+   "Im Frühling kommt eine Einladung, die unvernünftig klingt. Sag zu, bevor du nachrechnest."
+  ]
+ },
+ {
+  "id": "01_Magician",
+  "name": "Der Magier",
+  "worte": "Können, Wille, Loslegen",
+  "texte": [
+   "Der Magier regiert Geschick und gutes Timing. Er sucht Menschen, die alles Nötige längst in der Schublade haben und trotzdem noch ein Werkzeug bestellen. Unter seinem Blick wird aus Reden Tun.",
+   "Das Warten auf den richtigen Moment endet hier. Er war schon zweimal da und hat geklopft.",
+   "Eine Fähigkeit, die du für selbstverständlich hältst, wird 2027 gefragt sein. Verlange ruhig etwas dafür.",
+   "Etwas, das du mit den eigenen Händen machst, gelingt beim ersten Versuch. Der zweite wird schwieriger."
+  ]
+ },
+ {
+  "id": "02_High_Priestess",
+  "name": "Die Hohepriesterin",
+  "worte": "Bauchgefühl, Geheimnis, Geduld",
+  "texte": [
+   "Die Hohepriesterin hütet Geheimnisse und leise Ahnungen. Sie findet Menschen, die die Antwort schon kennen und trotzdem noch drei andere fragen. Sie sagt wenig, aber sie behält meistens recht.",
+   "Ein altes Rätsel bleibt ungelöst, und das ist gut so. Die Antwort wäre enttäuschend gewesen.",
+   "Dein Bauchgefühl hatte heuer eine gute Trefferquote. Es bleibt dir erhalten, vor allem bei neuen Bekanntschaften.",
+   "Im Lauf des Jahres vertraut dir jemand etwas an. Behalte es für dich, es zahlt sich aus."
+  ]
+ },
+ {
+  "id": "03_Empress",
+  "name": "Die Herrscherin",
+  "worte": "Genuss, Fülle, Fürsorge",
+  "texte": [
+   "Die Herrscherin steht für Fülle, gutes Essen und alles, was wächst. Sie kommt gern zu Menschen, die für andere den Tisch decken und selbst im Stehen essen. In ihrer Nähe wird niemand hungrig heimgeschickt.",
+   "Die Sparsamkeit am falschen Platz geht mit dem alten Jahr. Das gute Geschirr darf endlich heraus.",
+   "Deine Großzügigkeit kommt zurück, und zwar aus einer Richtung, mit der du nicht rechnest.",
+   "Etwas gedeiht 2027 unter deinen Händen. Es könnte eine Pflanze sein, rechne aber mit Größerem."
+  ]
+ },
+ {
+  "id": "04_Emperor",
+  "name": "Der Herrscher",
+  "worte": "Ordnung, Verantwortung, Sturheit",
+  "texte": [
+   "Der Herrscher bringt Ordnung, Verträge und klare Ansagen. Er findet Menschen, die gern den Überblick behalten und ungern zugeben, dass sie ihn verloren haben. Unter dem Mantel trägt er Rüstung, sicher ist sicher.",
+   "Ein Machtkampf, den sonst niemand bemerkt hat, ist vorbei. Du darfst dich als Sieger fühlen.",
+   "Deine Verlässlichkeit hat sich herumgesprochen. 2027 wird man dir etwas Wichtiges anvertrauen.",
+   "Eine amtliche Angelegenheit geht überraschend glatt. Heb den Beleg trotzdem auf."
+  ]
+ },
+ {
+  "id": "05_Hierophant",
+  "name": "Der Hierophant",
+  "worte": "Tradition, Rat, Rituale",
+  "texte": [
+   "Der Hierophant wacht über Bräuche, Regeln und gut gemeinte Ratschläge. Er kommt zu Menschen, die sagen: Das haben wir immer so gemacht. Manchmal hat er damit recht, manchmal ist es nur Gewohnheit.",
+   "Eine Pflicht, die keiner mehr begründen kann, verabschiedet sich. Niemand wird nachfragen.",
+   "Ein Rat, den du früher belächelt hast, erweist sich 2027 als goldrichtig.",
+   "Du wirst um Rat gefragt und klingst dabei wie deine eigenen Eltern. Nimm es mit Humor."
+  ]
+ },
+ {
+  "id": "06_Lovers",
+  "name": "Die Liebenden",
+  "worte": "Nähe, Entscheidung, Ehrlichkeit",
+  "texte": [
+   "Die Liebenden stehen für Anziehung und für Entscheidungen, die das Herz schneller trifft als der Kopf. Sie finden Menschen, die noch überlegen, obwohl sie längst lächeln. Eine der wärmsten Karten im Stapel.",
+   "Das ewige Abwägen hat ein Ende. Die andere Möglichkeit war ohnehin nur halb so schön.",
+   "Eine Verbindung wird 2027 noch enger. Schuld daran sind kleine Gesten, keine großen Reden.",
+   "Ein Abend zu zweit nimmt eine unerwartete Wendung. Halte dir den Tag danach frei."
+  ]
+ },
+ {
+  "id": "07_Chariot",
+  "name": "Der Wagen",
+  "worte": "Antrieb, Richtung, Tempo",
+  "texte": [
+   "Der Wagen bringt Tempo, Reisen und Siege auf der Zielgeraden. Er sucht Menschen, die zwei Dinge gleichzeitig wollen und trotzdem ankommen. Zügel hat er keine, das fällt aber erst unterwegs auf.",
+   "Ein Umweg ist zu Ende. Was dich aufgehalten hat, bleibt am Straßenrand stehen.",
+   "Der Schwung aus dem Herbst reicht noch weit ins neue Jahr. Nütze ihn, bevor der Alltag ihn bemerkt.",
+   "Eine Reise steht in den Karten. Sie beginnt mit einer Verspätung und endet mit einer guten Geschichte."
+  ]
+ },
+ {
+  "id": "08_Strength",
+  "name": "Die Kraft",
+  "worte": "Mut, Ruhe, Sanftheit",
+  "texte": [
+   "Die Kraft regiert Geduld und sanfte Hartnäckigkeit. Sie findet Menschen, die nicht laut werden müssen, damit man ihnen zuhört. Unter ihrem Schutz werden auch große Tiere erstaunlich zahm.",
+   "Ein alter Ärger verliert seine Zähne. Bald weißt du nicht mehr genau, worum es ging.",
+   "Deine Ruhe war heuer mehr wert, als man dir gesagt hat. 2027 sagt es endlich jemand.",
+   "Eine schwierige Person wird umgänglich. Es liegt an dir, sie wird es aber nie zugeben."
+  ]
+ },
+ {
+  "id": "09_Hermit",
+  "name": "Der Eremit",
+  "worte": "Rückzug, Klarheit, Stille",
+  "texte": [
+   "Der Eremit führt zu den Themen Zeit und Richtung. Er findet Menschen, die viel nachdenken und dabei gern auf die Uhr schauen. Seine Laterne leuchtet immer nur für den nächsten Schritt, und das genügt.",
+   "Die Eile bleibt im alten Jahr. Was wirklich wichtig war, hat ohnehin auf dich gewartet.",
+   "Eine stille Erkenntnis aus dem Herbst wird noch gebraucht. Im März weißt du, wofür.",
+   "Du findest einen Ort, an dem dich niemand sucht. Verrate ihn höchstens einem Menschen."
+  ]
+ },
+ {
+  "id": "10_Wheel_of_Fortune",
+  "name": "Rad des Schicksals",
+  "worte": "Wandel, Zufall, Glück",
+  "texte": [
+   "Das Rad des Schicksals bringt Glück, Zufall und plötzliche Wendungen. Es kommt zu Menschen, die gerade dachten, jetzt sei alles geregelt. Wer unten sitzt, darf sich freuen. Wer oben sitzt, hält sich besser fest.",
+   "Eine Pechsträhne ist abgelaufen. Sie war kürzer, als sie sich angefühlt hat.",
+   "Ein Zufall aus dem alten Jahr war gar keiner. 2027 zeigt sich, wozu er gut war.",
+   "Das Glück meldet sich an einem gewöhnlichen Dienstag. Ein kleiner Einsatz genügt."
+  ]
+ },
+ {
+  "id": "11_Justice",
+  "name": "Die Gerechtigkeit",
+  "worte": "Fairness, Klarheit, Folgen",
+  "texte": [
+   "Die Gerechtigkeit regiert Verträge, Rechnungen und offene Worte. Sie findet Menschen, die sich genau merken, wer zuletzt bezahlt hat. Ihre Waage geht am Ende auf, nur selten sofort.",
+   "Eine offene Rechnung schließt sich. Du bekommst nicht alles zurück, aber deine Ruhe.",
+   "Deine Ehrlichkeit hat Eindruck gemacht. Davon zehrst du im neuen Jahr noch lange.",
+   "Eine Entscheidung fällt zu deinen Gunsten aus. Lies vorher trotzdem das Kleingedruckte."
+  ]
+ },
+ {
+  "id": "12_Hanged_Man",
+  "name": "Der Gehängte",
+  "worte": "Warten, Umdenken, Loslassen",
+  "texte": [
+   "Der Gehängte steht für Pausen und ungewohnte Blickwinkel. Er findet Menschen, die feststecken und dabei verdächtig entspannt wirken. Wer ihn zieht, kommt später an, aber besser gelaunt.",
+   "Das Zappeln hat ein Ende. Kaum hältst du still, löst sich der Knoten von selbst.",
+   "Eine unfreiwillige Pause hat dir mehr gebracht als der ganze Terminkalender. Merk dir den Trick.",
+   "Etwas verzögert sich, und genau das rettet dir den Sommer. Schimpfen darfst du trotzdem."
+  ]
+ },
+ {
+  "id": "13_Death",
+  "name": "Der Tod",
+  "worte": "Ende, Wechsel, Neubeginn",
+  "texte": [
+   "Der Tod kommt nie wörtlich. Er regiert Abschiede, die längst fällig sind, und findet Menschen mit vollen Kellern und alten Handyverträgen. Hinter ihm geht schon die Sonne auf. Er ist der eigentliche Schutzpatron von Silvester.",
+   "Ein Kapitel schließt sich endgültig. Um Mitternacht ist es vorbei, um eins vermisst du es nicht mehr.",
+   "Du hast heuer gelernt, einen Schlussstrich zu ziehen. Das brauchst du 2027 noch einmal, bei etwas Kleinem.",
+   "Du trennst dich von einem Gegenstand, und plötzlich ist Platz für etwas viel Besseres."
+  ]
+ },
+ {
+  "id": "14_Temperance",
+  "name": "Die Mäßigkeit",
+  "worte": "Balance, Mischung, Geduld",
+  "texte": [
+   "Die Mäßigkeit mischt, was eigentlich nicht zusammenpasst. Sie findet Menschen, die zwischen zwei Stühlen sitzen und beiden etwas abgewinnen. Ihre Zeichen sind volle Gläser, die nicht überlaufen.",
+   "Das Alles-oder-nichts hat ausgedient. Die Hälfte war oft genau richtig.",
+   "Dein Talent zum Vermitteln bleibt gefragt. Spätestens beim nächsten Familienfest.",
+   "Zwei Dinge, die du immer getrennt hast, passen auf einmal zusammen. Beim Kochen, vielleicht auch beruflich."
+  ]
+ },
+ {
+  "id": "15_Devil",
+  "name": "Der Teufel",
+  "worte": "Versuchung, Gewohnheit, Laster",
+  "texte": [
+   "Der Teufel herrscht über süße Laster und bequeme Ketten. Er findet Menschen, die sagen: nur noch eines. Seine Fesseln sitzen locker, aber darüber spricht er ungern.",
+   "Eine Angewohnheit verliert ihren Reiz. Sie wird im Jänner noch einmal anrufen. Heb nicht ab.",
+   "Ein Laster darf bleiben, denn es macht dich sympathisch. Such dir das billigste aus.",
+   "Eine Versuchung kommt 2027 in sehr schöner Verpackung. Einmal nachgeben ist erlaubt."
+  ]
+ },
+ {
+  "id": "16_Tower",
+  "name": "Der Turm",
+  "worte": "Umbruch, Schreck, Wahrheit",
+  "texte": [
+   "Der Turm bringt Blitz, Donner und Wahrheiten ohne Vorwarnung. Er sucht sich Dinge aus, die schon lange gewackelt haben. Danach ist die Aussicht meistens besser.",
+   "Der Schreck des Jahres liegt hinter dir. Zweimal schlägt es an derselben Stelle nicht ein.",
+   "Was heuer stehen geblieben ist, das hält. Darauf kannst du 2027 bauen.",
+   "Ein Plan stürzt ein und macht einem besseren Platz. Rechne im Herbst damit und lass das Handy nicht fallen."
+  ]
+ },
+ {
+  "id": "17_Star",
+  "name": "Der Stern",
+  "worte": "Hoffnung, Ruhe, Zuversicht",
+  "texte": [
+   "Der Stern steht für Hoffnung und für Wünsche, die man nicht laut sagt. Er findet Menschen, die spät noch am Fenster stehen. Unter seinem Licht heilt manches, ganz ohne Eile.",
+   "Eine Enttäuschung verblasst. Im neuen Jahr erzählst du sie schon als Anekdote.",
+   "Ein Wunsch vom letzten Silvester ist noch unterwegs. Er hat sich nur verspätet.",
+   "Ein Wunsch geht in Erfüllung, allerdings anders als bestellt. Umtauschen willst du ihn dann nicht mehr."
+  ]
+ },
+ {
+  "id": "18_Moon",
+  "name": "Der Mond",
+  "worte": "Zweifel, Träume, Nebel",
+  "texte": [
+   "Der Mond regiert Träume, Launen und halbe Wahrheiten. Er findet Menschen, die nachts um drei Gespräche von gestern führen. In seinem Licht sieht jeder Strauch aus wie ein Wolf.",
+   "Eine Sorge löst sich bei Tageslicht auf. Sie hatte ohnehin nur nachts Sprechstunde.",
+   "Ein Traum aus dem alten Jahr meint es ernst. Schreib ihn auf, bevor er sich davonmacht.",
+   "Etwas ist nicht so, wie es zuerst aussieht. Zum Glück ist es lustiger."
+  ]
+ },
+ {
+  "id": "19_Sun",
+  "name": "Die Sonne",
+  "worte": "Freude, Wärme, Erfolg",
+  "texte": [
+   "Die Sonne bringt Freude, Erfolg und gutes Wetter an den richtigen Tagen. Sie findet Menschen, die sich noch über Kleinigkeiten freuen können. Eine bessere Karte gibt es zu Silvester nicht.",
+   "Das Grau verzieht sich. Den Regenschirm kannst du beruhigt stehen lassen, wo du ihn vergessen hast.",
+   "Das Lachen aus dem Sommer kommt mit hinüber. Es steckt 2027 noch einige andere an.",
+   "Ein Tag im neuen Jahr wird rundum gelungen. Du erkennst ihn daran, dass keiner Fotos macht."
+  ]
+ },
+ {
+  "id": "20_Judgement",
+  "name": "Das Gericht",
+  "worte": "Bilanz, Weckruf, Vergebung",
+  "texte": [
+   "Das Gericht ruft zu Bilanz und zweiten Chancen. Es findet Menschen, die eine Nachricht schon dreimal getippt und wieder gelöscht haben. Seine Posaune ist kaum zu überhören.",
+   "Ein alter Fehler ist verjährt. Außer dir weiß ohnehin niemand mehr davon.",
+   "Eine Lehre aus dem alten Jahr war teuer bezahlt. Jetzt beginnt sie sich zu lohnen.",
+   "Jemand von früher meldet sich. Das Gespräch wird kürzer als befürchtet und schöner als erwartet."
+  ]
+ },
+ {
+  "id": "21_World",
+  "name": "Die Welt",
+  "worte": "Abschluss, Stolz, Ganzes",
+  "texte": [
+   "Die Welt steht für Vollendung, Applaus und weite Wege. Sie findet Menschen, die kurz vor dem Ziel noch schnell etwas verbessern wollen. Mit ihr schließt sich ein Kreis, und meistens wird dazu getanzt.",
+   "Etwas ist fertig, auch wenn du noch daran herumfeilst. Leg das Werkzeug weg.",
+   "Du nimmst einen Erfolg mit, der größer war, als du zugibst. Heute darfst du damit angeben.",
+   "2027 bringst du etwas Langes zu Ende. Danach zieht es dich in die Ferne."
+  ]
+ }
+]
