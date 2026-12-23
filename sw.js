@@ -1,5 +1,5 @@
 // Seite zuerst aus dem Netz, ohne Netz aus dem Speicher; Kartenbilder und Schriften zuerst aus dem Speicher.
-const V = "nsm-261223182547"; self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(["./", "stil.css?v=261223182547", "app.js?v=261223182547", "glanz.js?v=261223182547", "karten.json?v=261223182547", "ruecken.svg"].map(x => new Request(x, { cache: "reload" }))))); });
+const V = "nsm-261223182834"; self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(["./", "stil.css?v=261223182834", "app.js?v=261223182834", "glanz.js?v=261223182834", "karten.json?v=261223182834", "ruecken.svg"].map(x => new Request(x, { cache: "reload" }))))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("nsm-") && x !== V).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => { const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.includes("/api/") || u.searchParams.has("k")) return;
   const netz = () => fetch(e.request, { cache: "no-cache" }).then(r => { if (r.ok && !r.redirected) { const k = r.clone(); caches.open(V).then(c => c.put(e.request, k)); } return r; });
